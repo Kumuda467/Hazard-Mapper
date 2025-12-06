@@ -7,6 +7,7 @@ import { Wifi, Signal, MessageSquare, Users, Radio, Share2, Globe } from "lucide
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { generateOrGetImage, generatePlaceholderSVG } from '@/lib/image';
 
 interface Message {
   id: string;
@@ -32,6 +33,17 @@ export function Comms() {
     { id: "3", sender: "Me", text: "Deploying drone swarm for aerial relay.", time: "10:44", isMe: true },
   ]);
   const [input, setInput] = useState("");
+  const [commsImage, setCommsImage] = useState<string>(generatePlaceholderSVG(1200, 300));
+
+  useEffect(() => {
+    const loadImage = async () => {
+      const image = await generateOrGetImage("Mesh network communication and drone relay systems for disaster coordination");
+      setCommsImage(image);
+    };
+    loadImage();
+  }, []);
+
+
 
   const [nodes, setNodes] = useState<Node[]>([
     { id: "N1", name: "Alpha-1 (Leader)", distance: "0.4km", signal: 92, role: "RESCUER", status: "ONLINE" },
@@ -41,6 +53,7 @@ export function Comms() {
     { id: "N5", name: "Delta-Scout", distance: "0.8km", signal: 78, role: "RESCUER", status: "ONLINE" },
   ]);
 
+  // Simulate live signal fluctuations
   const handleSend = () => {
     if (!input.trim()) return;
     setMessages([...messages, {
@@ -81,6 +94,30 @@ export function Comms() {
                </div>
             </div>
           </div>
+
+          {/* Hero Section with Image */}
+          <Card className="bg-black/60 border-white/10 overflow-hidden group hover:border-primary/30 transition-colors shrink-0">
+            <div className="relative h-64 overflow-hidden">
+              {commsImage && (
+                <img 
+                  src={commsImage} 
+                  alt="Mesh Network Communications" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge className="bg-green-500/20 text-green-300 border border-green-500/50">Mesh Network</Badge>
+                    <Badge className="bg-blue-500/20 text-blue-300 border border-blue-500/50">P2P Comms</Badge>
+                    <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/50">Drone Relay</Badge>
+                  </div>
+                  <h2 className="text-xl font-bold text-white">Off-Grid Communications</h2>
+                  <p className="text-sm text-gray-300 mt-1">Maintain real-time coordination through resilient mesh networking</p>
+                </div>
+              </div>
+            </div>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 overflow-hidden">
             
@@ -159,6 +196,7 @@ export function Comms() {
                       </div>
                     </div>
                   ))}
+                  <div ref={scrollRef} />
                 </div>
               </ScrollArea>
 

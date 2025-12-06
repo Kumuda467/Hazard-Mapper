@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { Wifi, WifiOff, Battery, Globe, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { VoiceCommandDialog } from "@/components/ui/voice-command-dialog";
 
 export function Header() {
+  const [voiceDialogOpen, setVoiceDialogOpen] = useState(false);
   return (
     <header className="fixed top-0 left-20 right-0 h-16 bg-black/80 backdrop-blur-md border-b border-white/10 z-40 flex items-center justify-between px-6">
       <div className="flex items-center gap-4">
@@ -28,6 +31,7 @@ export function Header() {
         </div>
 
         <Button 
+          onClick={() => setVoiceDialogOpen(true)}
           variant="outline" 
           size="sm" 
           className="border-primary/30 text-primary hover:bg-primary/10 hover:text-primary font-tech uppercase tracking-wider"
@@ -40,6 +44,8 @@ export function Header() {
           <span className="font-display text-xs font-bold">OP</span>
         </div>
       </div>
+
+      <VoiceCommandDialog isOpen={voiceDialogOpen} onOpenChange={setVoiceDialogOpen} />
     </header>
   );
 }

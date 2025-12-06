@@ -9,14 +9,32 @@ import { saveEvidence } from "@/lib/db";
 import { Activity, Radar, Radio, Wifi, Download, Play, StopCircle, Database, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { generatePlaceholderSVG, generateOrGetImage } from "@/lib/image";
 
 export function Simulation() {
   const [isRunning, setIsRunning] = useState(false);
   const [logs, setLogs] = useState<string[]>([]);
   const [detectionType, setDetectionType] = useState<'trapped-human' | 'missing-livestock'>('trapped-human');
   const [lastBundle, setLastBundle] = useState<EvidenceBundle | null>(null);
+  const [simulationImage, setSimulationImage] = useState<string>(generatePlaceholderSVG("SIMULATION"));
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    loadSimulationImage();
+  }, []);
+
+  const loadSimulationImage = async () => {
+    try {
+      const img = await generateOrGetImage(
+        "3D AI hazard detection grid visualization showing radar sweep with thermal imaging overlay detecting trapped human signatures in rubble",
+        "sim-detection"
+      );
+      setSimulationImage(img.url);
+    } catch (error) {
+      console.error("Error loading simulation image:", error);
+    }
+  };
 
   // Radar Animation
   useEffect(() => {
@@ -154,6 +172,30 @@ export function Simulation() {
               </Badge>
             </div>
           </div>
+
+          {/* Hero Section with Image */}
+          <Card className="bg-black/60 border-white/10 overflow-hidden group hover:border-primary/30 transition-colors">
+            <div className="relative h-64 overflow-hidden">
+              {simulationImage && (
+                <img 
+                  src={simulationImage} 
+                  alt="AI Detection Simulation" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge className="bg-primary/20 text-primary border border-primary/50">AI Detection</Badge>
+                    <Badge className="bg-blue-500/20 text-blue-300 border border-blue-500/50">TinyML Inference</Badge>
+                    <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/50">Real-time Analysis</Badge>
+                  </div>
+                  <h2 className="text-xl font-bold text-white">Live Detection Testing</h2>
+                  <p className="text-sm text-gray-300 mt-1">Train and test AI models on synthetic disaster scenarios</p>
+                </div>
+              </div>
+            </div>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             

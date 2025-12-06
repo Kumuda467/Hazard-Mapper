@@ -10,6 +10,8 @@ import { Comms } from "@/pages/Comms";
 import { Sensors } from "@/pages/Sensors";
 import { Alerts } from "@/pages/Alerts";
 import { MapPage } from "@/pages/MapPage";
+import { Settings } from "@/pages/Settings";
+import { Voice } from "@/pages/Voice";
 
 function Router() {
   return (
@@ -20,6 +22,8 @@ function Router() {
       <Route path="/comms" component={Comms} />
       <Route path="/sensors" component={Sensors} />
       <Route path="/alerts" component={Alerts} />
+      <Route path="/voice" component={Voice} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );

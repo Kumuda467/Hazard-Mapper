@@ -4,6 +4,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Activity, Heart, Thermometer, Droplets, Waves, Zap } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from 'recharts';
+import { useState, useEffect } from 'react';
+import { generateOrGetImage, generatePlaceholderSVG } from '@/lib/image';
 
 const mockVitalsData = Array.from({ length: 20 }, (_, i) => ({
   time: `${i}s`,
@@ -19,6 +21,16 @@ const mockSoilData = Array.from({ length: 20 }, (_, i) => ({
 }));
 
 export function Sensors() {
+  const [sensorsImage, setSensorsImage] = useState<string>(generatePlaceholderSVG(1200, 300));
+
+  useEffect(() => {
+    const loadImage = async () => {
+      const image = await generateOrGetImage("Biometric sensors monitoring vitals and environmental data in disaster zones");
+      setSensorsImage(image);
+    };
+    loadImage();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Sidebar />
@@ -40,6 +52,30 @@ export function Sensors() {
               <Activity className="w-3 h-3 mr-2" /> LIVE FEED
             </Badge>
           </div>
+
+          {/* Hero Section with Image */}
+          <Card className="bg-black/60 border-white/10 overflow-hidden group hover:border-primary/30 transition-colors">
+            <div className="relative h-64 overflow-hidden">
+              {sensorsImage && (
+                <img 
+                  src={sensorsImage} 
+                  alt="Biometric Sensors Monitoring" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge className="bg-red-500/20 text-red-300 border border-red-500/50">Vital Signs</Badge>
+                    <Badge className="bg-blue-500/20 text-blue-300 border border-blue-500/50">Environmental</Badge>
+                    <Badge className="bg-orange-500/20 text-orange-300 border border-orange-500/50">Real-time Monitoring</Badge>
+                  </div>
+                  <h2 className="text-xl font-bold text-white">Sensor Network Status</h2>
+                  <p className="text-sm text-gray-300 mt-1">Track survivor vitals and environmental conditions from deployed sensor mesh</p>
+                </div>
+              </div>
+            </div>
+          </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Map as MapIcon, Radio, Activity, Settings, ShieldAlert, Radar } from "lucide-react";
+import { Home, Map as MapIcon, Radio, Activity, Settings, ShieldAlert, Radar, Speaker } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Sidebar() {
@@ -12,6 +12,7 @@ export function Sidebar() {
     { icon: Radio, label: "Live Comms", path: "/comms" },
     { icon: Activity, label: "Bio-Sensors", path: "/sensors" },
     { icon: ShieldAlert, label: "Alerts", path: "/alerts" },
+    { icon: Speaker, label: "AI Voice", path: "/voice" },
     { icon: Settings, label: "Settings", path: "/settings" },
   ];
 

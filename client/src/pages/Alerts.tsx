@@ -4,7 +4,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, CheckCircle, CloudRain, Waves, AlertOctagon, MapPin, Clock, Activity } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { generateOrGetImage, generatePlaceholderSVG } from '@/lib/image';
 
 interface Alert {
   id: string;
@@ -65,6 +66,16 @@ export function Alerts() {
     setAlerts(alerts.map(a => a.id === id ? { ...a, resolved: true } : a));
   };
 
+  const [alertsImage, setAlertsImage] = useState<string>(generatePlaceholderSVG(1200, 300));
+
+  useEffect(() => {
+    const loadImage = async () => {
+      const image = await generateOrGetImage("Real-time disaster alert system showing critical hazard warnings");
+      setAlertsImage(image);
+    };
+    loadImage();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Sidebar />
@@ -91,6 +102,30 @@ export function Alerts() {
                </Badge>
             </div>
           </div>
+
+          {/* Hero Section with Image */}
+          <Card className="bg-black/60 border-white/10 overflow-hidden group hover:border-primary/30 transition-colors">
+            <div className="relative h-64 overflow-hidden">
+              {alertsImage && (
+                <img 
+                  src={alertsImage} 
+                  alt="System Alerts Dashboard" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end">
+                <div className="p-6 w-full">
+                  <div className="flex flex-wrap gap-2 mb-3">
+                    <Badge className="bg-red-500/20 text-red-300 border border-red-500/50">Critical Alerts</Badge>
+                    <Badge className="bg-yellow-500/20 text-yellow-300 border border-yellow-500/50">Warnings</Badge>
+                    <Badge className="bg-blue-500/20 text-blue-300 border border-blue-500/50">Real-time Monitoring</Badge>
+                  </div>
+                  <h2 className="text-xl font-bold text-white">Hazard Alert System</h2>
+                  <p className="text-sm text-gray-300 mt-1">Instant notifications for critical hazards requiring immediate action</p>
+                </div>
+              </div>
+            </div>
+          </Card>
 
           <div className="space-y-4">
             {alerts.map((alert) => (
