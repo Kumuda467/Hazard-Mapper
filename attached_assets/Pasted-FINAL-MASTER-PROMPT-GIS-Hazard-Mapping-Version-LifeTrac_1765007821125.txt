@@ -1,0 +1,759 @@
+FINAL MASTER PROMPT (GIS + Hazard Mapping Version)
+“LifeTrace+: AI-Powered Earth-Biometric + GIS-Based Hazard Mapping System for Silent Collapse Zone Survivors”
+
+Build a complete, production-ready, offline-enabled, AI + GIS-integrated website & backend for the new LifeTrace+ project described below.
+
+🧠 PROJECT SUMMARY (Use exactly as written)
+
+LifeTrace+ is the world’s first Earth-Biometric + GIS-Based Disaster Detection and Hazard Mapping System.
+It detects humans & livestock trapped in silent collapse zones AND generates real-time hazard maps during floods, landslides, droughts, soil instability, dam breach events, and rural disasters — even when there is:
+
+No internet
+
+No network towers
+
+No power
+
+No active SOS
+
+No movement or thermal signs
+
+Server downtime due to floods or infrastructure failure
+
+The system is built on:
+
+Bio-EM Life Detection
+
+Micro-Vibration EarthPulse AI
+
+Soil Conductivity Distortion Mapping
+
+Livestock Biological Rhythm Imprints
+
+Cold-body life detection (non-thermal)
+
+Real-Time GIS Hazard Mapping (flood risk, landslide risk, soil moisture, EM hotspots)
+
+Offline P2P Mesh Communication
+
+TinyML Edge Inference
+
+Offline-first PWA design
+
+Drone + Satellite Raster Layer Overlay
+
+This solves a real modern problem:
+During real floods, most disaster-response websites go offline because servers fail, routing breaks, and cellular towers collapse.
+LifeTrace+ stays functional offline through caching, PWA, and mesh networking.
+
+🎯 GOAL OF THIS PROMPT
+
+Generate a complete offline-first GIS-powered website, including:
+
+Frontend (React + Vite + Tailwind + Framer Motion)
+
+Backend (FastAPI or Node.js)
+
+GIS engine integration (Leaflet, MapLibre, deck.gl, raster tiles)
+
+Hazard map generator
+
+Offline PWA + caching
+
+Speech-to-text, text-to-speech
+
+Live location tracking
+
+Video integration
+
+Multilingual UI
+
+Disaster simulations
+
+Edge AI inference
+
+🧩 MANDATORY FEATURES TO INCLUDE
+1. GIS-BASED HAZARD MAPPING SYSTEM (NEW, MUST WORK)
+
+The system must support:
+
+A. Real-Time Hazard Layers
+
+Flood depth raster layer
+
+Rainfall intensity heatmap
+
+Landslide susceptibility map
+
+Soil moisture & conductivity
+
+Dam breach impact radius
+
+EM-field anomaly zones
+
+Micro-vibration hotspots
+
+Death-risk probability heatmap
+
+Cattle movement risk paths
+
+B. Interactive GIS Tools
+
+Layer selector
+
+Opacity slider
+
+Drawing tools (polygon, line, marker)
+
+Export map as image/PDF
+
+Offline raster tile caching
+
+GeoJSON upload/download
+
+Hazard prediction overlay (AI)
+
+C. Offline GIS Support
+
+Tile caching using idb
+
+Offline GeoJSON storage
+
+Local hazard model inference
+
+Map works even without internet
+
+D. Live GIS Tracking
+
+GPS tracking
+
+Drone feed overlay
+
+Real-time hazard pathway animation
+
+Rescuer location visualization
+
+2. VIDEO INTEGRATION
+
+Sora drone flood footage
+
+GIS + hazard overlay demo videos
+
+Offline video caching
+
+3. VOICE INPUT (STT)
+
+Web Speech API
+
+Offline local model fallback
+
+Commands like:
+
+“Show flood zones”
+
+“Highlight landslide risks”
+
+“Switch to Tamil”
+
+4. VOICE OUTPUT (TTS)
+
+ElevenLabs online
+
+Offline WebSpeech fallback
+
+Multilingual hazard alerts
+
+5. LIVE LOCATION + GEO MAP
+
+Using Leaflet / MapLibre + deck.gl, add:
+
+GPS tracking
+
+Hazard zones
+
+Danger routes
+
+Cattle & survivor markers
+
+EM-field detection maps
+
+Offline tile loader
+
+6. MULTILINGUAL SUPPORT
+
+Languages supported:
+
+English
+
+Hindi
+
+Tamil
+
+Telugu
+
+Kannada
+
+Marathi
+
+7. AI SIMULATION PLAYGROUND (NOW GIS-INTEGRATED)
+
+Simulations must include:
+
+Flood fill simulation (GIS raster)
+
+Landslide probability simulation
+
+Soil conductivity + EM-field map
+
+Micro-vibration detection radar
+
+Body EM pulse visualizer
+
+Livestock distress heatmap
+
+Offline AI models using TFLite
+
+8. BACKEND FEATURES
+
+Backend must expose:
+
+GIS hazard calculation endpoint
+
+Raster hazard tiles generator
+
+Flood depth prediction (mock)
+
+Landslide risk calculator (mock AI)
+
+Drone video stream endpoint
+
+Sync-to-cloud when online
+
+Offline-first data batching
+
+9. DESIGN SYSTEM
+
+Theme: Futuristic Neon-Teal + Matte Black + GIS Hologram Aesthetic
+
+Include:
+
+Animated map grids
+
+3D geospatial UI
+
+Framer Motion transitions
+
+Neon-glass cards
+
+Particle field background
+
+📦 REQUIRED SECTIONS TO BUILD
+A. Hero Section
+
+Drone footage background
+
+3D GIS hologram globe
+
+CTA: “Open Hazard Map”
+
+B. Disaster Mapping (GIS Explained)
+
+Flood example with layer toggles
+
+Landslide + soil composition diagram
+
+C. LifeTrace+ Earth-Biometric Detection
+
+EM field diagram
+
+Soil conductivity visualization
+
+Collapse zone heatmap
+
+D. GIS Simulation Playground
+
+Interactive hazard map
+
+Overlay controls
+
+AI-generated hazard zones
+
+E. Rescuer GIS Command Dashboard
+
+Real-time GPS map
+
+Offline hazard tiles
+
+Route safety scoring
+
+Mesh communication
+
+F. Livestock GIS Panel
+
+Cattle tracking
+
+Distress heatmaps
+
+Path-risk analysis
+
+G. AI System Architecture
+
+GIS + Earth-biometric fusion diagram
+
+Sora + DALL·E visuals
+
+TensorFlow Lite inference path
+
+H. Voice Navigation Panel
+
+Hazard commands
+
+Multilingual guidance
+
+I. Offline GIS System
+
+PWA
+
+Cached tiles
+
+IndexedDB storage
+
+Local inference
+
+J. Judge/Presentation Page
+
+GIS architecture
+
+Live demos
+
+Differentiation vs existing tools
+
+🎨 REQUIRED AI PROMPTS TO GENERATE
+DALL·E 3
+
+“A holographic GIS flood map with neon teal contours and AI hazard overlays.”
+
+“A futuristic rescue operations room with a hologram GIS map.”
+
+“Soil conductivity + EM field layers displayed on a neon geospatial grid.”
+
+SORA VIDEO
+
+“Drone scanning a flood zone with real-time GIS hazard overlays.”
+
+“3D animated hazard map showing expanding flood depth zones.”
+
+ELEVENLABS
+
+“Generate hazard alerts in Hindi/Tamil/Telugu/Kannada/Marathi.”
+
+SUNO
+
+“Cinematic GIS-tech futuristic ambient background music.”
+
+💾 WHAT YOU MUST OUTPUT
+
+The model must generate:
+
+Full folder structure
+
+Frontend complete code
+
+Backend complete code
+
+GIS integration scripts
+
+React components for all map functions
+
+Mesh networking logic
+
+PWA service worker
+
+IndexedDB utilities
+
+AI inference code
+
+Deployment guide
+
+Testing instructions
+
+Everything must be complete, runnable, and offline-capable.🚀 FINAL MASTER PROMPT (GIS + Hazard Mapping Version)
+“LifeTrace+: AI-Powered Earth-Biometric + GIS-Based Hazard Mapping System for Silent Collapse Zone Survivors”
+
+Build a complete, production-ready, offline-enabled, AI + GIS-integrated website & backend for the new LifeTrace+ project described below.
+
+🧠 PROJECT SUMMARY (Use exactly as written)
+
+LifeTrace+ is the world’s first Earth-Biometric + GIS-Based Disaster Detection and Hazard Mapping System.
+It detects humans & livestock trapped in silent collapse zones AND generates real-time hazard maps during floods, landslides, droughts, soil instability, dam breach events, and rural disasters — even when there is:
+
+No internet
+
+No network towers
+
+No power
+
+No active SOS
+
+No movement or thermal signs
+
+Server downtime due to floods or infrastructure failure
+
+The system is built on:
+
+Bio-EM Life Detection
+
+Micro-Vibration EarthPulse AI
+
+Soil Conductivity Distortion Mapping
+
+Livestock Biological Rhythm Imprints
+
+Cold-body life detection (non-thermal)
+
+Real-Time GIS Hazard Mapping (flood risk, landslide risk, soil moisture, EM hotspots)
+
+Offline P2P Mesh Communication
+
+TinyML Edge Inference
+
+Offline-first PWA design
+
+Drone + Satellite Raster Layer Overlay
+
+This solves a real modern problem:
+During real floods, most disaster-response websites go offline because servers fail, routing breaks, and cellular towers collapse.
+LifeTrace+ stays functional offline through caching, PWA, and mesh networking.
+
+🎯 GOAL OF THIS PROMPT
+
+Generate a complete offline-first GIS-powered website, including:
+
+Frontend (React + Vite + Tailwind + Framer Motion)
+
+Backend (FastAPI or Node.js)
+
+GIS engine integration (Leaflet, MapLibre, deck.gl, raster tiles)
+
+Hazard map generator
+
+Offline PWA + caching
+
+Speech-to-text, text-to-speech
+
+Live location tracking
+
+Video integration
+
+Multilingual UI
+
+Disaster simulations
+
+Edge AI inference
+
+🧩 MANDATORY FEATURES TO INCLUDE
+1. GIS-BASED HAZARD MAPPING SYSTEM (NEW, MUST WORK)
+
+The system must support:
+
+A. Real-Time Hazard Layers
+
+Flood depth raster layer
+
+Rainfall intensity heatmap
+
+Landslide susceptibility map
+
+Soil moisture & conductivity
+
+Dam breach impact radius
+
+EM-field anomaly zones
+
+Micro-vibration hotspots
+
+Death-risk probability heatmap
+
+Cattle movement risk paths
+
+B. Interactive GIS Tools
+
+Layer selector
+
+Opacity slider
+
+Drawing tools (polygon, line, marker)
+
+Export map as image/PDF
+
+Offline raster tile caching
+
+GeoJSON upload/download
+
+Hazard prediction overlay (AI)
+
+C. Offline GIS Support
+
+Tile caching using idb
+
+Offline GeoJSON storage
+
+Local hazard model inference
+
+Map works even without internet
+
+D. Live GIS Tracking
+
+GPS tracking
+
+Drone feed overlay
+
+Real-time hazard pathway animation
+
+Rescuer location visualization
+
+2. VIDEO INTEGRATION
+
+Sora drone flood footage
+
+GIS + hazard overlay demo videos
+
+Offline video caching
+
+3. VOICE INPUT (STT)
+
+Web Speech API
+
+Offline local model fallback
+
+Commands like:
+
+“Show flood zones”
+
+“Highlight landslide risks”
+
+“Switch to Tamil”
+
+4. VOICE OUTPUT (TTS)
+
+ElevenLabs online
+
+Offline WebSpeech fallback
+
+Multilingual hazard alerts
+
+5. LIVE LOCATION + GEO MAP
+
+Using Leaflet / MapLibre + deck.gl, add:
+
+GPS tracking
+
+Hazard zones
+
+Danger routes
+
+Cattle & survivor markers
+
+EM-field detection maps
+
+Offline tile loader
+
+6. MULTILINGUAL SUPPORT
+
+Languages supported:
+
+English
+
+Hindi
+
+Tamil
+
+Telugu
+
+Kannada
+
+Marathi
+
+7. AI SIMULATION PLAYGROUND (NOW GIS-INTEGRATED)
+
+Simulations must include:
+
+Flood fill simulation (GIS raster)
+
+Landslide probability simulation
+
+Soil conductivity + EM-field map
+
+Micro-vibration detection radar
+
+Body EM pulse visualizer
+
+Livestock distress heatmap
+
+Offline AI models using TFLite
+
+8. BACKEND FEATURES
+
+Backend must expose:
+
+GIS hazard calculation endpoint
+
+Raster hazard tiles generator
+
+Flood depth prediction (mock)
+
+Landslide risk calculator (mock AI)
+
+Drone video stream endpoint
+
+Sync-to-cloud when online
+
+Offline-first data batching
+
+9. DESIGN SYSTEM
+
+Theme: Futuristic Neon-Teal + Matte Black + GIS Hologram Aesthetic
+
+Include:
+
+Animated map grids
+
+3D geospatial UI
+
+Framer Motion transitions
+
+Neon-glass cards
+
+Particle field background
+
+📦 REQUIRED SECTIONS TO BUILD
+A. Hero Section
+
+Drone footage background
+
+3D GIS hologram globe
+
+CTA: “Open Hazard Map”
+
+B. Disaster Mapping (GIS Explained)
+
+Flood example with layer toggles
+
+Landslide + soil composition diagram
+
+C. LifeTrace+ Earth-Biometric Detection
+
+EM field diagram
+
+Soil conductivity visualization
+
+Collapse zone heatmap
+
+D. GIS Simulation Playground
+
+Interactive hazard map
+
+Overlay controls
+
+AI-generated hazard zones
+
+E. Rescuer GIS Command Dashboard
+
+Real-time GPS map
+
+Offline hazard tiles
+
+Route safety scoring
+
+Mesh communication
+
+F. Livestock GIS Panel
+
+Cattle tracking
+
+Distress heatmaps
+
+Path-risk analysis
+
+G. AI System Architecture
+
+GIS + Earth-biometric fusion diagram
+
+Sora + DALL·E visuals
+
+TensorFlow Lite inference path
+
+H. Voice Navigation Panel
+
+Hazard commands
+
+Multilingual guidance
+
+I. Offline GIS System
+
+PWA
+
+Cached tiles
+
+IndexedDB storage
+
+Local inference
+
+J. Judge/Presentation Page
+
+GIS architecture
+
+Live demos
+
+Differentiation vs existing tools
+
+🎨 REQUIRED AI PROMPTS TO GENERATE
+DALL·E 3
+
+“A holographic GIS flood map with neon teal contours and AI hazard overlays.”
+
+“A futuristic rescue operations room with a hologram GIS map.”
+
+“Soil conductivity + EM field layers displayed on a neon geospatial grid.”
+
+SORA VIDEO
+
+“Drone scanning a flood zone with real-time GIS hazard overlays.”
+
+“3D animated hazard map showing expanding flood depth zones.”
+
+ELEVENLABS
+
+“Generate hazard alerts in Hindi/Tamil/Telugu/Kannada/Marathi.”
+
+SUNO
+
+“Cinematic GIS-tech futuristic ambient background music.”
+
+💾 WHAT YOU MUST OUTPUT
+
+The model must generate:
+
+Full folder structure
+
+Frontend complete code
+
+Backend complete code
+
+GIS integration scripts
+
+React components for all map functions
+
+Mesh networking logic
+
+PWA service worker
+
+IndexedDB utilities
+
+AI inference code
+
+Deployment guide
+
+Testing instructions
+
+Everything must be complete, runnable, and offline-capable.
