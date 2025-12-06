@@ -6,16 +6,25 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Home } from "@/pages/Home";
 import { Simulation } from "@/pages/Simulation";
+import { Comms } from "@/pages/Comms";
+import { Sensors } from "@/pages/Sensors";
+import { Alerts } from "@/pages/Alerts";
+import { MapPage } from "@/pages/MapPage";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/simulation" component={Simulation} />
+      <Route path="/map" component={MapPage} />
+      <Route path="/comms" component={Comms} />
+      <Route path="/sensors" component={Sensors} />
+      <Route path="/alerts" component={Alerts} />
       <Route component={NotFound} />
     </Switch>
   );
 }
+
 
 function App() {
   return (
