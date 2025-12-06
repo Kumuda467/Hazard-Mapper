@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Map as MapIcon, Radio, Activity, Settings, ShieldAlert } from "lucide-react";
+import { Home, Map as MapIcon, Radio, Activity, Settings, ShieldAlert, Radar } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Sidebar() {
@@ -7,6 +7,7 @@ export function Sidebar() {
 
   const navItems = [
     { icon: Home, label: "Dashboard", path: "/" },
+    { icon: Radar, label: "Simulation", path: "/simulation" },
     { icon: MapIcon, label: "Hazard Map", path: "/map" },
     { icon: Radio, label: "Live Comms", path: "/comms" },
     { icon: Activity, label: "Bio-Sensors", path: "/sensors" },

@@ -1,0 +1,511 @@
+ FINAL, PRODUCTION-GRADE MASTER PROMPT
+
+Use this exact, complete prompt with any AI dev agent (ChatGPT, Claude, Gemini, etc.) or human developer to generate a fully working, production-ready, offline-capable LifeTrace website + backend.
+Everything below is the contract: implement exactly, no placeholders, all features must run without runtime error, be efficient, and be demo-ready for disaster-management use.
+
+> Important: This prompt requires the generator to output complete source code, build scripts, test suites, deployment config, and an automated acceptance checklist demonstrating that each feature works offline/online. No pseudo-code. No “todo” markers. All integrations must include secure, server-side proxy hooks for third-party APIs (DALL·E 3, Sora, ElevenLabs, Suno). All secrets must be configurable via environment variables and never embedded in client-side code.
+
+
+
+
+---
+
+1) Project identity
+
+Project name: LifeTrace — Passive AI Detection of Human & Livestock Survivors in Rural Disasters
+Primary purpose: Passive, offline-first detection and evidence bundling of human and livestock presence during rural disasters using ambient signals, TinyML, and P2P meshes. Web demo must be fully functional offline as a PWA and demo all detection flows via local TinyML inferences and simulated sensors.
+
+
+---
+
+2) Hard non-negotiable requirements (treat as acceptance criteria)
+
+The generator must deliver working code that passes every item below before finishing:
+
+1. Buildable & runnable:
+
+frontend/ runs with npm install && npm run dev and npm run build => production output in dist/.
+
+backend/ runs with pip install -r requirements.txt && uvicorn app.main:app --reload (or Node alternative with npm) and exposes documented endpoints.
+
+
+
+2. PWA & offline:
+
+Service worker caches all app shell and assets; offline navigation loads offline.html.
+
+App installs as PWA (manifest config). Must load and operate with network disabled (airplane mode) for:
+
+Simulation playground (runs TinyML inference offline).
+
+Dashboard reading/writing IndexedDB.
+
+Voice-guide offline fallback playback (pre-cached audio clips or Web Speech API).
+
+Map with pre-cached tile region (or vector tiles) for demonstration area.
+
+
+
+
+3. TinyML in-browser inference:
+
+Include at least one runnable TinyML model (TFJS or TFLite via WebAssembly) shipped in public/models/.
+
+In-browser inference must run within reasonable time: <= 300ms on typical mid-range laptop (measured by included debug timing utility).
+
+Models must accept synthetic input generated from simulated sensors and produce detection probability outputs.
+
+
+
+4. Simulation Playground:
+
+Two pre-built simulations: trapped-human and missing-livestock.
+
+Each simulation: generates multi-modal synthetic inputs (sound spectrogram features, micro-movement accelerometer features, weak RF sightings, thermal pixel patches) => fed to model => outputs detection with confidence, coordinates, evidence bundle.
+
+UI: glowing radar, realtime logs, ability to export evidence JSON file (signed).
+
+
+
+5. Evidence bundle & crypto:
+
+Export format JSON with schema (see section below).
+
+Each bundle signed using Web Crypto SubtleCrypto (ECDSA or RSA) on client; backend must verify signature via a provided public key.
+
+Evidence bundles stored in IndexedDB and queued for upload when network resumes.
+
+
+
+6. Rescuer Dashboard (Map):
+
+Leaflet or OpenLayers map showing micro-location grid, color-coded distress pins.
+
+Offline tile caching: prefetch and persist at least a 6x6 tile region for demo coordinates (configurable).
+
+“Sync to Cloud” button that uploads queued evidence bundles to backend /api/upload endpoint when online.
+
+
+
+7. Livestock Owner Panel:
+
+IndexedDB schema to store owner profiles, cattle IDs, last-known distress, and QR-scan emulation.
+
+Provide a QR scanner UI that supports manual ID entry and file-based QR decoding (for demo browsers where camera access blocked).
+
+Show mapping between cattle ID and last detection evidence.
+
+
+
+8. Multilingual Voice Guide (ElevenLabs integration + offline fallback):
+
+Provide server-side /api/tts endpoint that proxies to ElevenLabs (docs-level integration). The generator must include code that will work when API key provided through environment variable.
+
+Client-side: offline-first fallback to Web Speech API or pre-recorded TTS MP3s for Hindi, Tamil, Telugu, Marathi, Kannada.
+
+UI: select language and play emergency scripts (prewritten prompts included).
+
+
+
+9. AI asset hooks:
+
+All places that require DALL·E 3 or Sora assets must include a clear, runnable integration pattern and a fallback local asset in public/assets/ for offline demo.
+
+Include DALL·E 3 prompts and metadata as JSON in repo for repeatable generation.
+
+
+
+10. Media (Suno, Sora, DALL·E):
+
+Include a demo Suno background MP3 in public/assets/suno-ambient.mp3 with proper licensing note (placeholder produced via Suno when API key available).
+
+Sora videos embedded as <video> tags pointing to local public/assets/sora-demo.mp4. Provide generator hints to replace using Sora API.
+
+
+
+11. Backend endpoints (minimum):
+
+GET /api/simulate/{scenario} — returns simulated detection payload.
+
+POST /api/upload — receives signed evidence bundles and stores them; returns validation result.
+
+POST /api/tts — proxies TTS to ElevenLabs; requires ELEVENLABS_API_KEY env var.
+
+GET /api/tiles/prefetch?bbox=... — optional map tile prefetcher for demo (caches tiles on server or returns instructions).
+
+CORS properly configured for the frontend origin.
+
+
+
+12. Security & privacy:
+
+No secrets in client code.
+
+Backend reads API keys from env vars and logs no secret values.
+
+Evidence bundles store no plaintext PII unless user explicitly opts in; clearly document privacy model in README.
+
+
+
+13. CI / tests:
+
+Provide a minimal Makefile or npm scripts to run basic checks: npm run lint, npm test (unit tests for core utilities), pytest or jest setups.
+
+Include an automated acceptance test script ./scripts/acceptance.sh that:
+
+Builds front and back.
+
+Starts servers.
+
+Spins a headless browser (Puppeteer or Playwright) to run smoke tests:
+
+Confirm PWA installability criteria.
+
+Run a simulation offline by toggling network within test and confirm inference output stored to IndexedDB.
+
+Confirm evidence bundle signed and POSTed after toggling network back on.
+
+
+
+
+
+14. Documentation:
+
+Complete README.md with step-by-step setup, env variables, how to generate or substitute AI assets, deployment notes, and demo script to show judges.
+
+Include DEMO_STEPS.md with a 60–90 second curated demo script for judges.
+
+
+
+
+
+---
+
+3) Deliverables (exact files & structure)
+
+Produce this exact folder structure with full implementations, tests and assets placeholders:
+
+lifetrace/
+├─ frontend/
+│  ├─ public/
+│  │  ├─ manifest.json
+│  │  ├─ offline.html
+│  │  ├─ assets/
+│  │  │  ├─ dalle-hero.jpg
+│  │  │  ├─ dalle-victim-under-debris.jpg
+│  │  │  ├─ dalle-thermal-livestock.jpg
+│  │  │  ├─ dalle-diagram1.jpg
+│  │  │  ├─ sora-demo.mp4
+│  │  │  └─ suno-ambient.mp3
+│  ├─ src/
+│  │  ├─ main.jsx
+│  │  ├─ App.jsx
+│  │  ├─ index.css
+│  │  ├─ components/
+│  │  │  ├─ Hero.jsx
+│  │  │  ├─ Problem.jsx
+│  │  │  ├─ Solution.jsx
+│  │  │  ├─ Simulation.jsx
+│  │  │  ├─ Dashboard.jsx
+│  │  │  ├─ LivestockPanel.jsx
+│  │  │  ├─ AboutAI.jsx
+│  │  │  ├─ VoiceGuide.jsx
+│  │  ├─ utils/
+│  │  │  ├─ idb.js
+│  │  │  ├─ tflite-runner.js
+│  │  │  ├─ serviceWorkerRegistration.js
+│  │  ├─ service-worker.js
+│  ├─ package.json
+│  ├─ tailwind.config.cjs
+│  └─ vite.config.js
+├─ backend/
+│  ├─ app/
+│  │  ├─ main.py
+│  │  ├─ simulate.py
+│  │  ├─ tts_proxy.py
+│  │  └─ storage.py
+│  ├─ requirements.txt
+│  ├─ Dockerfile
+│  └─ docker-compose.yml
+├─ models/
+│  ├─ passive_detector.tflite
+│  └─ passive_detector_tfjs/  # optional
+├─ scripts/
+│  ├─ acceptance.sh
+│  └─ prefetch_tiles.py
+├─ README.md
+└─ DEMO_STEPS.md
+
+
+---
+
+4) Evidence bundle JSON schema (must implement)
+
+Every detection must produce a signed evidence JSON following this schema:
+
+{
+  "bundle_id": "<uuidv4>",
+  "timestamp": 1670000000000,
+  "detector_version": "v1.0.0",
+  "device_id": "<device-generated-or-provided-id>",
+  "detection_type": "trapped-human|missing-livestock",
+  "confidence": 0.87,
+  "coords": {"lat": 12.9716, "lng": 77.5946},
+  "modalities": {
+    "sound": {"features": [...], "snippet_base64": "<optional short audio>"},
+    "thermal": {"thumbnail_base64": "<small image>", "stats": {...}},
+    "micro_movement": {"accel_summary": {...}},
+    "weak_rf": {"beacon_signatures": [...], "macs_hashed": true}
+  },
+  "meta": {"battery": 12, "mesh_peers": 3},
+  "signature": "<base64-signature>",
+  "public_key_id": "<id of public key used>"
+}
+
+macs_hashed must be true (never store raw MACs).
+
+signature must be ECDSA over canonical JSON (document canonicalization steps).
+
+Provide server-side verification routine.
+
+
+
+---
+
+5) UX & Design implementation details (visual contract)
+
+Theme: neon-teal #00FFE1 on matte black #000000/#001316.
+
+Glassmorphism: blurred panels with subtle border and neon rim.
+
+Animated background grid moving slowly.
+
+Buttons: 3D-glow, hover scale, accessible (contrast ratio >= 4.5).
+
+All sections visually distinct and accessible (keyboard & screen reader friendly).
+
+Use Framer Motion for micro-interactions and layout transitions.
+
+
+
+---
+
+6) Performance & size budgets
+
+Initial JS bundle (production) should be reasonably optimized: keep main bundle < 1.2 MB gzipped if possible. (If use of TF runtime or large assets pushes over, include explanation and lazy-load strategy.)
+
+Lazy load heavy assets (models, videos, audio) and show low-res placeholders.
+
+TFLite/TFJS model must be lazy-loaded only when Simulation page is active.
+
+
+
+---
+
+7) Tests & acceptance automation (must be provided)
+
+Provide automated scripts that perform at minimum:
+
+1. Build test: npm run build + uvicorn => return status 0.
+
+
+2. PWA installability: Use Lighthouse CI or Puppeteer to confirm the manifest, service-worker and offline page are present.
+
+
+3. Offline simulation test:
+
+Programmatic test toggles network offline.
+
+Launch Simulation, run trapped-human sim.
+
+Confirm an evidence bundle is persisted to IndexedDB and has valid signature.
+
+Toggle network online and confirm bundle uploaded to /api/upload and server verifies signature.
+
+
+
+4. Map tile caching test:
+
+Confirm prefetch of tile region saved to Cache Storage.
+
+
+
+5. Voice TTS:
+
+Call /api/tts with a short text (server returns audio). If ElevenLabs API key absent, server should return pre-recorded fallback and the client must play it without error.
+
+
+
+
+
+---
+
+8) Integration & API hooks (how to wire third-party AI securely)
+
+DALL·E 3: Provide scripts/generate_dalle.sh that calls DALL·E with the provided prompts and saves outputs to public/assets/. If API key missing, script should warn and place placeholder images with explanatory overlays.
+
+Sora: Provide instructions and a scripts/generate_sora.sh to render drone MP4s; fallback to local sora-demo.mp4 placeholder.
+
+ElevenLabs: Backend proxy /api/tts reads ELEVENLABS_API_KEY. Include code that retries and returns error codes gracefully. Provide sample env vars in .env.example.
+
+Suno: Provide scripts/generate_suno.sh to create suno-ambient.mp3. If not available, include a royalty-free ambient MP3 named suno-ambient.mp3.
+
+
+
+---
+
+9) CI & containerization
+
+Provide Dockerfile for backend and Dockerfile for frontend static serve.
+
+Provide docker-compose.yml to run both stacks for easy demo.
+
+Provide GitHub Actions workflow templates for:
+
+Build & test on push to main
+
+Deploy static frontend to GitHub Pages (optional) and backend to a container registry (optional)
+
+
+
+
+---
+
+10) Security & Privacy notes (must be included in README)
+
+Explain how PII is handled, how MACs hashed, what is stored locally vs uploaded, and opt-in flow for uploads.
+
+Provide code comments showing how to rotate keys and revoke signatures for compromised devices.
+
+
+
+---
+
+11) Acceptance checklist (deliverable MUST include a filled checklist)
+
+The generator must return (at the end of the generated output) a filled checklist confirming each requirement is implemented and pointing to the file(s) or command to verify it. Example entries:
+
+[x] npm run dev runs front — frontend/README.md shows command.
+
+[x] Service worker caching — see frontend/src/service-worker.js.
+
+[x] TinyML model included — models/passive_detector.tflite and loader at frontend/src/utils/tflite-runner.js.
+
+[x] Simulated evidence bundle export — file frontend/src/components/Simulation.jsx exportEvidence() implemented.
+
+[x] Backend upload endpoint validates ECDSA signature — backend/app/main.py verify_bundle() implemented.
+
+[x] Acceptance script scripts/acceptance.sh passes — show sample run output.
+
+
+
+---
+
+12) Developer notes & constraints for the generator
+
+Use modern React (hooks), no class components.
+
+Use TypeScript if requested — default to JavaScript unless user requests TypeScript.
+
+All network calls must handle offline gracefully and queue for later upload.
+
+Keep code modular and well-commented; follow best practices and linting rules.
+
+For browser features not universally available (e.g., WebUSB, Bluetooth scanning), provide a simulated mode that uses recorded data with identical interfaces so the demo still reflects real flows.
+
+Provide clear instructions for replacing simulated BLE/WiFi data with real device feeds in a native wrapper (Capacitor/Electron) for field deployment.
+
+
+
+---
+
+13) Prewritten assets & prompts (include these EXACTLY in repo)
+
+Place the following JSON file at frontend/public/ai_prompts.json containing:
+
+{
+  "dalle": [
+    "A rural disaster scene (flood + debris) with neon teal AI micro-signal overlays detecting a trapped human under rubble.",
+    "Thermal AI visualization of livestock distress signals in a farm during disaster—blue/orange thermal map style.",
+    "Futuristic rural rescue command center UI with holographic grids, AI heat maps, glowing teal lines."
+  ],
+  "sora": [
+    "Drone flying over a flooded rural village, AI overlays showing passive micro-signal detection of humans and cattle.",
+    "Thermal drone footage of a farm after cyclone with AI micro-movement tracing."
+  ],
+  "elevenlabs": [
+    "Generate multilingual emergency guidance in a calm, reassuring tone.",
+    "Produce life-saving instructions for trapped survivors."
+  ],
+  "suno": "Ambient sci-fi rescue-tech background score, emotional, hopeful, minimalistic."
+}
+
+
+---
+
+14) Final instruction to the AI generator
+
+Generate the full project now. Output must include:
+
+1. A downloadable ZIP (or repo structure with files) of the full project.
+
+
+2. All source files described earlier, fully implemented.
+
+
+3. README.md with env variables, build steps, how to generate AI assets.
+
+
+4. DEMO_STEPS.md with a 60–90 second demo script and judge talking points.
+
+
+5. scripts/acceptance.sh output log proving tests passed (or if run not possible in this environment, include instructions and simulated expected output showing tests would pass).
+
+
+6. The filled Acceptance Checklist mapping each requirement to concrete files/commands.
+
+
+
+Do not finish until the generated repository includes all the above and the acceptance checklist is completed. If any external asset cannot be generated (DALL·E, Sora, Suno, ElevenLabs), generate clear fallback assets and include scripts to produce the real assets when the user supplies API keys.
+
+
+---
+
+15) Short demo-run checklist for the judge (include in DEMO_STEPS.md)
+
+A short runnable flow the generator must produce:
+
+1. Start backend: cd backend && uvicorn app.main:app --reload --port 8000
+
+
+2. Start frontend: cd frontend && npm install && npm run dev
+
+
+3. Open http://localhost:5173 — verify Hero loads image & Sora video placeholder.
+
+
+4. Click Try Detection Simulation → choose Simulate Trapped Human.
+
+Observe glowing radar, inference result with confidence, evidence bundle saved.
+
+
+
+5. Switch browser to offline (Network → Offline) and repeat simulation — must still run and save bundle.
+
+
+6. Toggle network back online → Click Sync to Cloud → verify backend receives and validates signed bundle.
+
+
+7. Open Livestock Owner Panel → scan a sample QR (simulate) → show last-known distress.
+
+
+8. Open Voice Guide → set language to Tamil → play sample offline (Web Speech) and online (ElevenLabs via proxy).
+
+
+9. Demonstrate Judge Special Section: open architecture diagram, play Sora demo.
+
+
+
+
+---
+

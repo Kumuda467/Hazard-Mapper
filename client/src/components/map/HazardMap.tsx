@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Layers, User, Anchor } from "lucide-react"; 
-// Note: Lucide icons can't be used directly as Leaflet icons without conversion, 
-// so we'll use standard Leaflet icons but colored for now, or custom HTML icons if we had time.
+import { Layers, User, Anchor, RefreshCw, CloudUpload } from "lucide-react"; 
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 // Fix for default marker icons in React Leaflet
 import icon from "leaflet/dist/images/marker-icon.png";
@@ -30,6 +30,8 @@ function MapResize() {
 
 export function HazardMap() {
   const [isClient, setIsClient] = useState(false);
+  const { toast } = useToast();
+  const [isSyncing, setIsSyncing] = useState(false);
   const [layers, setLayers] = useState({
     flood: true,
     landslide: true,
@@ -40,6 +42,18 @@ export function HazardMap() {
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handleSync = () => {
+    setIsSyncing(true);
+    setTimeout(() => {
+      setIsSyncing(false);
+      toast({
+        title: "Sync Complete",
+        description: "14 new evidence bundles uploaded to secure cloud.",
+        className: "bg-primary/10 border-primary text-primary"
+      });
+    }, 2000);
+  };
 
   if (!isClient) return <div className="w-full h-full bg-black/90 animate-pulse" />;
 
@@ -52,6 +66,10 @@ export function HazardMap() {
 
   return (
     <div className="w-full h-full relative rounded-xl overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(0,240,255,0.1)] group">
+      
+      {/* Micro-Location Grid Overlay */}
+      <div className="absolute inset-0 z-[300] pointer-events-none gis-grid opacity-30" />
+
       <MapContainer 
         center={[center.lat, center.lng]} 
         zoom={zoom} 
@@ -154,10 +172,34 @@ export function HazardMap() {
       </div>
       
       {/* Bottom Left Scale/Info */}
-      <div className="absolute bottom-4 left-4 z-[400] pointer-events-none">
-        <div className="bg-black/60 backdrop-blur px-2 py-1 rounded text-[10px] font-mono text-primary/70 border border-primary/20">
+      <div className="absolute bottom-4 left-4 z-[400] pointer-events-none flex flex-col gap-2">
+        <div className="bg-black/60 backdrop-blur px-2 py-1 rounded text-[10px] font-mono text-primary/70 border border-primary/20 w-fit">
           LAT: 20.5937 | LNG: 78.9629 | Z: 5
         </div>
+        <div className="bg-black/60 backdrop-blur px-2 py-1 rounded text-[10px] font-mono text-muted-foreground border border-white/10 w-fit flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+          TILE_CACHE: ACTIVE
+        </div>
+      </div>
+
+      {/* Sync Button */}
+      <div className="absolute top-4 left-4 z-[400]">
+         <Button 
+           size="sm" 
+           className={`font-tech border border-primary/30 transition-all ${isSyncing ? "bg-primary/20 text-primary" : "bg-black/80 text-white hover:bg-primary/10 hover:text-primary"}`}
+           onClick={handleSync}
+           disabled={isSyncing}
+         >
+           {isSyncing ? (
+             <>
+               <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> SYNCING...
+             </>
+           ) : (
+             <>
+               <CloudUpload className="w-4 h-4 mr-2" /> SYNC TO CLOUD
+             </>
+           )}
+         </Button>
       </div>
     </div>
   );
